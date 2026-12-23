@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أبو راويه — المنيو | ABO RAWIA'S SINCE 1968</title>
+<meta name="description" content="منيو مطعم أبو راويه — مشويات ومطبخ شرقي وصواني، من 1968. اطلب على واتساب من غير تطبيق.">
+<meta name="theme-color" content="#8f171b">
+<link rel="icon" href="./favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="./apple-touch.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="أبو راويه — المنيو">
+<meta property="og:description" content="مشويات ومطبخ شرقي وصواني من 1968 — اطلب على واتساب.">
+<meta property="og:image" content="https://aborawia-menu.kazemsalah77.workers.dev./logo-480.webp">
+<link rel="preload" href="./cairo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css?v=4">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <picture><source type="image/webp" srcset="./logo-160.webp 160w, ./logo-320.webp 320w" sizes="132px"><img class="hero-logo" src="./logo-320.webp" alt="لوجو أبو راويه" width="132" height="137" fetchpriority="high"></picture>
+    <p class="eyebrow">ABO RAWIA'S RESTAURANTS · SINCE 1968</p>
+    <h1>أبو راويه</h1>
+    <p class="hero-sub" id="heroTagline">مشويات ومطبخ شرقي وصواني</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" id="heroWa" href="#" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn-ghost" id="heroCall" href="tel:">اتصل</a>
+    </div>
+  </div>
+</header>
+
+<section class="facts" aria-label="بيانات المطعم">
+  <div class="fact" id="factAddress">📍 <span></span></div>
+  <div class="fact" id="factPhones">☎ <span></span></div>
+</section>
+
+<main class="wrap">
+  <div class="toolbar" id="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg>
+      <input id="q" type="search" placeholder="دوّر على صنف… كباب، شوربة، صينية" autocomplete="off" enterkeyhint="search">
+    </label>
+    <nav class="chips" id="chips" aria-label="أقسام المنيو"></nav>
+  </div>
+
+  <div id="menu" class="menu" aria-live="polite"></div>
+
+  <p class="empty" id="empty" hidden>مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>
+</main>
+
+<section class="notes" id="notes" hidden>
+  <div class="wrap">
+    <p id="noteCover"></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img src="./logo-160.webp" alt="" width="64" height="66" class="foot-logo" loading="lazy">
+      <p class="foot-name">أبو راويه <small>Since 1968</small></p>
+    </div>
+    <div>
+      <h3>المطعم</h3>
+      <p id="footAddress"></p>
+      <a id="footMap" href="#" rel="noopener">افتح الموقع على الخريطة</a>
+    </div>
+    <div>
+      <h3>التواصل</h3>
+      <a id="footPhone1" href="tel:"></a>
+      <a id="footPhone2" href="tel:"></a>
+      <a id="footWa1" href="#" rel="noopener"></a>
+      <a id="footWa2" href="#" rel="noopener"></a>
+    </div>
+  </div>
+  <p class="copy">© <span id="year"></span> أبو راويه — كل الحقوق محفوظة</p>
+</footer>
+
+<!-- شريط السلة -->
+<div class="cartbar" id="cartbar" hidden>
+  <button class="cartbar-btn" id="cartOpen" type="button">
+    <span class="cartbar-count" id="cartCount">0</span>
+    <span>السلة</span>
+    <strong id="cartTotal">0 ج.م</strong>
+  </button>
+</div>
+
+<!-- شيت الصنف -->
+<div class="sheet" id="itemSheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-x" data-close type="button" aria-label="اقفل">✕</button>
+    <div id="sheetImgWrap" class="sheet-img" hidden><img id="sheetImg" alt=""></div>
+    <h2 id="sheetTitle"></h2>
+    <p class="sheet-desc" id="sheetDesc" hidden></p>
+    <div class="variants" id="sheetVariants"></div>
+    <div class="qty">
+      <button type="button" id="qMinus" aria-label="قلل">−</button>
+      <output id="qVal">1</output>
+      <button type="button" id="qPlus" aria-label="زود">+</button>
+    </div>
+    <button class="btn btn-primary wide" id="sheetAdd" type="button">ضيف للسلة</button>
+  </div>
+</div>
+
+<!-- شيت السلة -->
+<div class="sheet" id="cartSheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-body tall" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <button class="sheet-x" data-close type="button" aria-label="اقفل">✕</button>
+    <h2 id="cartTitle">السلة</h2>
+    <div id="cartLines" class="cart-lines"></div>
+    <p class="cart-empty" id="cartEmpty">السلة فاضية — اختار من المنيو الأول.</p>
+    <div class="order-form" id="orderForm">
+      <div class="modes" role="radiogroup" aria-label="طريقة الاستلام">
+        <label class="mode"><input type="radio" name="mode" value="pickup" checked><span>استلام من المطعم</span></label>
+        <label class="mode"><input type="radio" name="mode" value="delivery"><span>توصيل</span></label>
+      </div>
+      <label class="field"><span>الاسم</span><input id="cName" type="text" autocomplete="name" placeholder="اسمك"></label>
+      <label class="field"><span>تليفون</span><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+      <label class="field" id="addrWrap" hidden><span>العنوان</span><input id="cAddr" type="text" autocomplete="street-address" placeholder="الشارع والعمارة والدور"></label>
+      <label class="field"><span>ملاحظات (اختياري)</span><input id="cNote" type="text" placeholder="مثلاً: من غير شطة"></label>
+      <p class="hint" id="deliveryHint" hidden></p>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-sum"><span>الإجمالي</span><strong id="cartSum">0 ج.م</strong></div>
+      <button class="btn btn-primary wide" id="sendWa" type="button">ابعت الأوردر على واتساب</button>
+      <p class="hint">الأوردر بيوصل للمطعم على واتساب، والدفع في المطعم أو عند التسليم.</p>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json" id="ldjson">
+{"@context":"https://schema.org","@type":"Restaurant","name":"أبو راويه","servesCuisine":"مشويات ومطبخ شرقي","priceRange":"$$"}
+</script>
+<script src="./app.js?v=3" defer></script>
+</body>
+</html>

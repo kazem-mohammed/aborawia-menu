@@ -1,0 +1,13 @@
+{
+  "name": "أبو راويه — المنيو",
+  "short_name": "أبو راويه",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf1e4",
+  "theme_color": "#8f171b",
+  "icons": [
+    { "src": "./logo-480.webp", "sizes": "520x540", "type": "image/webp", "purpose": "any" }
+  ]
+}
